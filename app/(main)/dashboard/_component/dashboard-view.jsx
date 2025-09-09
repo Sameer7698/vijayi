@@ -20,7 +20,7 @@ import {
 } from "lucide-react";
 import { format, formatDistanceToNow } from "date-fns";
 
-// ✅ Local reusable components
+//   Local reusable components
 function Card({ className = "", children, ...props }) {
   return (
     <div className={`rounded-lg border text-white bg-black shadow-sm ${className}`} {...props}>
@@ -63,7 +63,7 @@ function Progress({ value, className = "" }) {
   );
 }
 
-// ✅ Main Dashboard View
+//  Main Dashboard View
 const DashboardView = ({ insights }) => {
   const salaryData = insights.salaryRanges.map((range) => ({
     name: range.role,

@@ -2,14 +2,13 @@
 
 import React, { useEffect, useRef } from "react";
 import Image from "next/image";
-// import { Button } from "@/components/ui/button";
 import Button from "@/components/Button";
 import Link from "next/link";
 import { Dancing_Script } from "next/font/google";
 
 const dancingScript = Dancing_Script({
   subsets: ["latin"],
-  weight: ["400", "700"], // You can adjust weights as needed
+  weight: ["400", "700"],
 });
 
 const HeroSection = () => {

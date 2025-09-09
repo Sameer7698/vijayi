@@ -22,20 +22,13 @@ import { howItWorks } from "@/data/howItWorks";
 
 export default function LandingPage() {
   return (
-     
     <>
-    {/* <div className=" "> */}
-      <div></div>
-      {/* className="grid-background" */}
-
       {/* Hero Section */}
       <HeroSection />
 
       {/* Features Section */}
       <section className="w-full py-12 md:py-24 lg:py-32 ">
         <div className="container mx-auto px-4 md:px-6">
-           
-           
           <h2 className="text-3xl font-bold tracking-tighter text-center mb-12">
             Powerful Features for Your Career Growth
           </h2>
@@ -204,7 +197,7 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
-    {/* </div> */}
+      {/* </div> */}
     </>
   );
 }

@@ -26,6 +26,10 @@ model User {
   skills        String[]  // Array of skills
   assessments   Assessment[]
   resume        Resume?
+
+  // NEW: uploaded file resumes (one-to-many)
+  resumeFiles   ResumeFile[]
+
   coverLetter   CoverLetter[]
 }
 
@@ -96,4 +100,25 @@ model IndustryInsight {
   nextUpdate    DateTime  // Scheduled update time
 
   @@index([industry])
+}
+
+
+model ResumeFile {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  fileName     String
+  storageKey   String                         // e.g. resumes/<userId>/<uuid>.<ext>
+  mimeType     String
+  bytes        Int
+  kind         String                         // "pdf" | "doc" | "docx" | "tex" | "zip"
+  compiledKey  String?                        // optional (compiled PDF for LaTeX)
+  textExtract  String?                        // optional (plain text for suggestions)
+  status       String   @default("uploaded")  // uploaded | processing | ready | failed
+
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([userId])
 }
